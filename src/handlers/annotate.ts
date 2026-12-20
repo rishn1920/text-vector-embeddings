@@ -92,10 +92,10 @@ export async function commentChecker(context: Context<"issue_comment.created">, 
     if (processedIssues.length > 0) {
       logger.info(`Similar issue which matches more than ${context.config.annotateThreshold} already exists`, { processedIssues });
     } else {
-      context.logger.info("No similar issues found for comment", { commentBody });
+      throw context.logger.info("No similar issues found for comment", { commentBody });
     }
   } else {
-    context.logger.info("No similar issues found for comment", { commentBody });
+    throw context.logger.info("No similar issues found for comment", { commentBody });
   }
   if (similarComments && similarComments.length > 0) {
     processedComments = await processSimilarComments(similarComments, context, commentBodyForMatching);
@@ -111,10 +111,10 @@ export async function commentChecker(context: Context<"issue_comment.created">, 
     if (processedComments.length > 0) {
       logger.info(`Similar comment which matches more than ${context.config.annotateThreshold} already exists`, { processedComments });
     } else {
-      context.logger.info("No similar comments found for comment", { commentBody });
+      throw context.logger.info("No similar comments found for comment", { commentBody });
     }
   } else {
-    context.logger.info("No similar comments found for comment", { commentBody });
+    throw context.logger.info("No similar comments found for comment", { commentBody });
   }
   await handleSimilarIssuesAndComments(context, payload, commentBody, comment.id, processedIssues, processedComments);
 }
